@@ -1,0 +1,16 @@
+PAG / Reapply / UI Text Cleanup Fix
+
+Changes made:
+1. Removed the PAG console "Approved / ID Cases" queue/tab.
+2. Removed the cleared-cases KPI button from PAG dashboard so users are not routed to the old tab.
+3. Rejected applicants can now save draft and reapply from the applicant dashboard.
+4. Reapply clears rejection flags and restarts the application as a fresh submitted case for PMG/PAG/PIG independent review.
+5. Applicant dashboard now shows Correct and Reapply after rejection.
+6. Reduced unnecessary explanatory/AI-style text across applicant, PAG, PIG, certificate and admin UI sections.
+7. Kept operational labels, field labels, and useful status messages.
+8. Verified Retirement Signal to Form 9B Registry sync helper is present.
+
+Checks performed:
+- Backend Python compile check passed.
+- Frontend TypeScript check passed.
+- Frontend production build passed.

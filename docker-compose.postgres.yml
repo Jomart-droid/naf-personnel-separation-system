@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: naf_separation_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: naf_separation
+      POSTGRES_USER: naf_user
+      POSTGRES_PASSWORD: ChangeMe_Strong_2026
+    ports:
+      - "5432:5432"
+    volumes:
+      - naf_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U naf_user -d naf_separation"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  naf_postgres_data:

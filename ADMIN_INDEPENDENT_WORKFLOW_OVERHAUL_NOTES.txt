@@ -1,0 +1,31 @@
+NAF Personnel Separation System - Admin Independent Workflow Overhaul
+
+Purpose:
+This build reshapes the admin workflow to match the updated operational model where 051 PMG, 081 PAG, and 057 PIG work independently after applicant submission.
+
+Key changes:
+1. Applicant final submission automatically makes the case available to PMG, PAG, and PIG.
+2. Removed the old UI dependency where PMG had to manually send cases to PAG and PIG.
+3. PMG Certificate generation now remains PMG/Form 9B-based only; PAG/PIG clearance does not block certificate generation.
+4. 081 PAG routes no longer reject cases because PMG did not send them manually.
+5. 057 PIG routes no longer reject cases because PMG did not send them manually.
+6. Bulk Send to PAG and Bulk Send to PIG options were removed from the staff UI.
+7. PMG case review page now shows independent departmental status instead of Send to PAG/PIG buttons.
+8. Workflow health board language changed to reflect independent departmental queues.
+9. PAG dashboard treats submitted cases as visible finance/mortgage work items.
+10. PIG dashboard language changed from “sent by PMG” to automatic availability after applicant submission.
+11. Existing backend send-to-PAG/PIG endpoints were retained only as compatibility no-op/confirmation routes so old frontend calls or old users do not break.
+
+Expected workflow:
+Applicant submits application.
+PMG independently handles application review, Form 9B, and certificate.
+PAG independently handles finance, mortgage/NHF review, queries, and clearance.
+PIG independently handles clearance, retirement ID, applicant ID query/correction, printing, and issue.
+
+Checks performed:
+- Backend Python compile passed.
+- Frontend TypeScript typecheck passed.
+- Frontend production build passed.
+
+Important:
+After extracting, stop the old backend and frontend completely before running this build.

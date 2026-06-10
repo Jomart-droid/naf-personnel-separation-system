@@ -1,0 +1,18 @@
+Certificate Desk Overlap Fix
+
+Fixed UI overlap in the certificate creation area, especially the "Applicant Review & Collection Notice" panel overlapping certificate input forms.
+
+Changes made:
+- Hardened Certificate Desk layout with a dedicated responsive grid class.
+- Left certificate form column now has min-width protection.
+- Applicant Review & Collection Notice is now a safe side panel.
+- Side panel stacks below certificate forms on smaller/laptop screens.
+- Long headings and action buttons now wrap instead of overflowing.
+- Textarea/select/input controls inside the notice panel are constrained to the card width.
+- Kept the panel sticky only on wide 2XL screens where there is enough space.
+
+Checks:
+- Backend Python compile passed.
+- Frontend npm install passed.
+- Frontend TypeScript typecheck passed.
+- Frontend production build passed.

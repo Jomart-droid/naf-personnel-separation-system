@@ -1,0 +1,29 @@
+MORTGAGE FORM LOGO AND UPLOADED PREVIEW FIX
+
+Implemented changes:
+1. Replaced the plain mortgage PDF placeholder with an official-style Federal Mortgage/NHF package page using the Federal Mortgage Bank logo.
+2. Added printable browser preview for the blank Mortgage/NHF package:
+   - /api/mortgage-form-template
+   - /api/mortgage-form-template/preview
+3. Applicant Mortgage/NHF section now has:
+   - Preview Blank Form
+   - Open / Print Form
+   - Upload Completed Mortgage/NHF Form Package
+   - Preview Uploaded Form
+4. Applicant can preview the exact uploaded mortgage attachment before final submission.
+5. Saved uploaded mortgage files can be previewed after logout/login using authenticated applicant document preview routes.
+6. Added applicant document endpoints:
+   - /api/application/documents/{document_id}/preview
+   - /api/application/documents/{document_id}/download
+7. PAG review page now shows the applicant's exact uploaded completed Mortgage/NHF form.
+8. PAG can preview/download the uploaded completed form from the Mortgage tab and Documents tab.
+9. PAG/PMG/PIG staff can securely preview applicant uploads through authenticated staff routes.
+
+Validation:
+- Backend Python compile check passed.
+- Frontend TypeScript typecheck passed.
+- Frontend production build passed.
+
+Operational note:
+- The blank mortgage template is printable in-browser. Applicant should use Print / Save as PDF, hand-fill the form, then upload the completed scanned PDF/JPG/PNG package.
+- Existing applicants should re-upload or click Next/Save Draft after choosing the completed mortgage file so a documentId is created for later preview.

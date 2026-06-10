@@ -1,0 +1,27 @@
+CERTIFYING OFFICER MULTI-PROFILE + RETIREMENT SIGNAL REGISTRY FIX
+
+1. Fixed the retirement signal "Failed to fetch" crash.
+   Cause: save_retirement_signal() called sync_retirement_signal_to_form9b_registry(), but the helper function was missing.
+   Fix: Added sync_retirement_signal_to_form9b_registry() and sync_all_retirement_signals_to_form9b_registry() in backend/app/core.py.
+
+2. Retirement Signal List now properly links to Form 9B Registry.
+   - Manual signal entry creates/updates a Form 9B registry draft.
+   - CSV signal import creates/updates Form 9B registry drafts.
+   - Existing PMG-filled registry fields are preserved.
+   - Service number remains the link key.
+
+3. Certifying Officer setup redesigned.
+   - The tab now shows a summary-style page first.
+   - Edit button opens the form.
+   - Add Another Officer button allows multiple certifying officers.
+   - Any saved officer can be made active.
+
+4. Active certifying officer remains the system-wide signing authority.
+   - Form 9B, certificate booklet, authentication blocks and future documents use the active saved officer.
+   - Document date is still auto-applied on generation date.
+   - Old generated documents keep their old snapshot.
+
+Checks performed:
+- Backend Python compile passed.
+- Frontend TypeScript typecheck passed.
+- Frontend production build passed.

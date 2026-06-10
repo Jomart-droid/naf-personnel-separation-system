@@ -1,0 +1,24 @@
+NOK / Deceased Personnel PMG-PAG Admin Workflow Redo
+
+This redo completes the NOK/deceased personnel workflow beyond the applicant form.
+
+Key corrections:
+1. NOK cases are now clearly separated from normal retirement workflow.
+2. PMG dashboard includes a NOK / Deceased Claims workspace.
+3. PMG can review NOK/deceased details, preview/download uploaded documents, verify the claim, raise a PMG query, or reject the claim.
+4. PAG dashboard includes a NOK Benefits Review workspace.
+5. PAG can review NOK bank/payment details, preview/download uploaded documents, clear benefits processing, or raise PAG benefits query.
+6. NOK cases are not routed to PIG by default. PIG no longer sees NOK cases in its retirement ID queue.
+7. New NOK submissions set pig_status to Not Applicable.
+8. The missing retirement signal to Form 9B registry sync helper remains present, so adding retirement signals should not crash with failed-to-fetch.
+9. Certifying Officer setup remains multi-profile: summary first, edit form only after clicking Edit/Add, with active officer used for new documents.
+
+Checks performed:
+- Backend Python compile passed.
+- Frontend TypeScript typecheck passed.
+- Frontend production build passed.
+
+After extraction:
+- Stop old backend/frontend.
+- Restart backend and frontend from this folder.
+- Test with a fresh NOK account and a fresh retirement applicant account.

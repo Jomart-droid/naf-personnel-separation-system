@@ -1,0 +1,31 @@
+Independent Department Workflow Fix
+===================================
+
+This build changes the workflow according to the updated operational rule:
+
+1. PMG, PAG and PIG now work independently after applicant final submission.
+2. PMG digital certificate generation no longer depends on 081 PAG clearance or 057 PIG clearance.
+3. Certificate generation now depends on PMG-side requirements only:
+   - Form 9B final locked.
+   - Application is not rejected.
+   - Applicant certificate query, if any, must be corrected/released through PMG flow.
+4. On applicant final submission, the case is routed to:
+   - 051 PMG: application review, Form 9B, certificate.
+   - 081 PAG: finance/mortgage/NHF review.
+   - 057 PIG: retirement ID/clearance workflow.
+5. The six step-by-step mortgage forms have been removed from the applicant form.
+6. Applicant now gets one Mortgage/NHF package step:
+   - select whether Mortgage/NHF applies,
+   - download the blank Mortgage/NHF form package,
+   - fill it manually,
+   - upload the completed scanned package.
+7. PAG reviews the uploaded completed mortgage/NHF package independently.
+
+Checks performed:
+- Backend Python compile check passed.
+- Frontend TypeScript typecheck passed.
+- Frontend production build passed after refreshing npm dependencies.
+
+Local running note:
+- Copy backend/.env.local.example to backend/.env and set your local PostgreSQL password.
+- Run backend and frontend as usual.

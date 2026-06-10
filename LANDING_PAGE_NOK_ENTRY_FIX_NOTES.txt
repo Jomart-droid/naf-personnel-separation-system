@@ -1,0 +1,15 @@
+LANDING PAGE NOK ENTRY FIX
+
+1. Landing page now shows distinct entry paths:
+   - Retiring Personnel
+   - Next of Kin / Deceased Claim
+   - Applicant Login
+
+2. Retiring Personnel opens /create-user?type=retiring.
+3. Next of Kin opens /create-user?type=nok.
+4. Create User page reads the type query and preselects the correct account type.
+5. Login page now explains that both retiring personnel and NOK users login there.
+6. Verification page wording is no longer retirement-only.
+7. Frontend TypeScript check passed.
+8. Frontend production build passed.
+9. Backend Python compile passed.

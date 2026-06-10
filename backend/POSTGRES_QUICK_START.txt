@@ -1,0 +1,23 @@
+POSTGRESQL QUICK START
+
+1. Create database in pgAdmin:
+   naf_retirement1
+
+2. Edit backend/.env and set:
+   DATABASE_URL=postgresql+psycopg2://postgres:YOUR_PASSWORD@localhost:5432/naf_retirement1
+
+3. Open CMD inside backend folder and run:
+   pip install -r requirements.txt
+   python setup_postgres.py
+
+4. Optional seed demo records from project root:
+   seed_2000_postgresql_demo.bat
+
+5. Run backend:
+   run_production.bat
+   or
+   python main.py
+
+6. Run frontend from frontend folder:
+   npm install
+   npm run dev

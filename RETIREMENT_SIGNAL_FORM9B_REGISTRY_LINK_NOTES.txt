@@ -1,0 +1,13 @@
+Retirement Signal ↔ Form 9B Registry Link
+
+Implemented changes:
+1. Manual retirement signal save now automatically creates/updates a Form 9B Registry draft.
+2. CSV retirement signal import now creates/updates matching registry drafts for each valid row.
+3. Service number is the linking key; duplicates are prevented.
+4. Signal-owned fields sync automatically: full name, service number, rank, category, signal reference, retirement date and signal notes.
+5. PMG-filled Form 9B details are preserved when signal records are updated.
+6. Added a manual sync endpoint/button to backfill existing retirement signal records into the registry.
+7. Registry UI now explains that signal entries feed the Form 9B registry automatically and shows source/status badges.
+
+Workflow:
+PMG adds/imports personnel in Retirement Signals → personnel appears in Form 9B Registry → PMG opens the registry record and completes remaining Form 9B details.

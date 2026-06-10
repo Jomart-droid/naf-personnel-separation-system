@@ -1,0 +1,25 @@
+NOK / Deceased Personnel Claim Workflow Fix
+
+Implemented changes:
+1. Added Next of Kin / Deceased Personnel account type during applicant account creation.
+2. NOK accounts are allowed to register using the deceased personnel service number without requiring the PMG retirement signal list.
+3. Added a dedicated NOK Death Claim form based on the supplied NAFF-5 / Death Benefits Processing Form references.
+4. NOK form captures:
+   - deceased name, service number, rank and last unit
+   - full name of NOK, address and relationship
+   - declaration name
+   - NOK bio data: date of birth, age, state of origin
+   - guardian details when NOK is a minor
+   - contact details
+   - bank details
+   - required uploads: NOK passport, death certificate/casualty signal, NOK means of ID
+   - optional uploads: letter of administration/court document, guardian document
+5. NOK claims save as draft and survive logout/login using the existing draft system.
+6. NOK claims submit as caseType=NOK_DECEASED and route to PMG/PAG queues under the shared application record.
+7. Applicant dashboard detects NOK cases and hides normal retirement-only Form 9B and Retirement ID review cards.
+8. Backend validation now applies NOK-specific required fields/documents instead of normal retirement form requirements for NOK claims.
+
+Checks passed:
+- Backend Python compile passed.
+- Frontend TypeScript typecheck passed.
+- Frontend production build passed.

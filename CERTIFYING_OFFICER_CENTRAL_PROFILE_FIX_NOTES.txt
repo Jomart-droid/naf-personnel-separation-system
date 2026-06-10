@@ -1,0 +1,23 @@
+CERTIFYING OFFICER CENTRAL PROFILE FIX
+
+Implemented update:
+1. Added a central editable Certifying Officer profile.
+2. PMG Admin/Super Admin can save name, rank, appointment, unit and signature once.
+3. Form 9B now automatically uses the saved Certifying Officer profile.
+4. Digital certificate generation now automatically snapshots the saved Certifying Officer profile.
+5. The document date is automatically set to the current date at generation time.
+6. Removed repeated Certifying Officer fields from Form 9B registry UI and PMG application review Form 9B builder.
+7. Removed repeated commander/authenticating officer signature fields from certificate generation forms and replaced with central-profile notice.
+8. New documents use the latest saved officer profile.
+9. Already generated Form 9B/certificates retain the officer details that were snapshotted at generation time.
+10. Certificate/Form 9B generation is blocked until Certifying Officer name, rank and signature are configured.
+11. Certifying Officer profile changes are audited.
+
+New backend routes:
+GET /api/admin/certifying-officer
+PUT /api/admin/certifying-officer
+
+Checks passed:
+- Backend Python compile passed.
+- Frontend TypeScript typecheck passed.
+- Frontend production build passed.

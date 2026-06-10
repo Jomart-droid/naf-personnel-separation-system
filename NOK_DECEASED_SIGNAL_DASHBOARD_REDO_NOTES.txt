@@ -1,0 +1,27 @@
+NOK / Deceased Signal Dashboard Redo
+
+Changes included:
+1. NOK applicant dashboard separated from retiree flow wording:
+   - No Form 9B, Retirement ID, Certificate, or clearance timeline items are shown for NOK claims.
+   - NOK dashboard uses Claim Status, NOK Claim Timeline, PMG Verification, PAG Benefits, and Claim Documents wording.
+2. NOK account creation validation tightened:
+   - Next of Kin / Deceased Personnel accounts can only be created when the deceased service number exists in PMG Signal Lists with category "Deceased Personnel".
+   - Normal retiring applicants cannot register with a Deceased Personnel signal entry.
+3. PMG Signal Lists updated:
+   - Added "Deceased Personnel" category alongside Officers and Airmen/Airwomen.
+   - Deceased signal entries are linked to Form 9B Registry as category "Deceased Personnel".
+   - Retirement signal entries continue to link as category "Retiring Personnel".
+4. Form 9B Registry sync improved:
+   - Deceased Personnel signals preserve PMG-filled registry fields while syncing signal-owned fields.
+   - Registry payload stores deceased name, deceased service number, deceased rank, source list, and case type markers.
+5. UI wording updated:
+   - PMG signal workspace now explains that Deceased Personnel signal entries authorize NOK account creation.
+
+Checks passed:
+- Backend Python compile check passed.
+- Frontend TypeScript typecheck passed.
+- Frontend production build passed.
+
+Important local testing note:
+- Stop the old backend and frontend before running this package.
+- Use a Deceased Personnel signal record before creating a NOK account.
